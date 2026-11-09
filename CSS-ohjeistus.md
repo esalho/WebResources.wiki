@@ -198,6 +198,97 @@ a {
 - Älä nollaa kaikkea ilman syytä (`* { margin: 0; padding: 0; }`). Tällöin otsikoista ja kappaleista katoaa hyödyllinen väli, ja se pitää rakentaa itse uudelleen.
 - Oletustyylit on tehty hyvästä syystä. Esimerkiksi linkin alleviivaus ja sininen väri auttavat käyttäjää tunnistamaan linkin, ja HTML näyttää luettavalta myös ilman CSS:ää.
 
+## Selainkohtaiset etuliitteet (vendor prefixes)
+
+CSS-koodissa voi joskus vastaan tulla ominaisuuksia, joiden edessä on outo etuliite:
+
+```css
+.laatikko {
+  -webkit-user-select: none;
+  -moz-appearance: textfield;
+}
+```
+
+Etuliite kertoo, että ominaisuus on tarkoitettu tietylle selainmoottorille.
+
+### Mistä etuliitteet tulevat?
+
+Kun selaimen kehittäjät halusivat kokeilla uutta CSS-ominaisuutta ennen kuin sen määrittely oli valmis, ominaisuus lisättiin selaimeen **etuliitteellä**. Näin kokeellinen versio ei mennyt sekaisin lopullisen standardin kanssa, ja sivujen tekijät pääsivät testaamaan ominaisuutta. Kun ominaisuus vakiintui, selaimet alkoivat tukea sitä ilman etuliitettä.
+
+| Etuliite | Selainmoottori | Selaimet |
+|---|---|---|
+| `-webkit-` | WebKit / Blink | Safari, Chrome, Edge, Opera |
+| `-moz-` | Gecko | Firefox |
+| `-ms-` | Vanha Trident | Vanha Internet Explorer ja vanha Edge |
+| `-o-` | Vanha Presto | Vanha Opera (ei enää käytössä) |
+
+Huomaa, että `-webkit-` toimii nykyisin myös Chromessa ja Edgessä, koska niiden moottori polveutuu WebKitistä.
+
+### Mikä on tilanne nykyään?
+
+- Selaimet eivät enää julkaise uusia ominaisuuksia etuliitteillä. Nykyään kokeelliset ominaisuudet piilotetaan asetuksen (feature flag) taakse.
+- Useimmat arkipäivän ominaisuudet (`flex`, `grid`, `transition`, `transform`, `border-radius`, `box-shadow`) toimivat **ilman etuliitteitä**. Niitä ei tarvitse kirjoittaa.
+- Vanhoissa esimerkeissä ja opetusvideoissa etuliitteitä on usein paljon. Näin ei ole enää tarpeen:
+
+```css
+/* Vanha tapa: älä kopioi */
+.laatikko {
+  -webkit-transition: all 0.3s;
+  -moz-transition: all 0.3s;
+  -o-transition: all 0.3s;
+  transition: all 0.3s;
+}
+
+/* Nykyään riittää */
+.laatikko {
+  transition: all 0.3s;
+}
+```
+
+### Missä etuliitteitä vielä näkee?
+
+Muutama ominaisuus tarvitsee edelleen etuliitteen tai on kokonaan selainkohtainen:
+
+| Ominaisuus | Käyttö |
+|---|---|
+| `-webkit-line-clamp` | Rajaa tekstin tiettyyn rivimäärään ja lisää loppuun kolme pistettä. Toimii kaikissa nykyselaimissa, mutta vaatii etuliitteen ja muutaman muun `-webkit-`ominaisuuden rinnalleen. |
+| `-webkit-user-select` | Estää tekstin valinnan. Safari on tarvinnut etuliitteen, joten kirjoita se tavallisen `user-select`-ominaisuuden rinnalle. |
+| `::-webkit-scrollbar` | Vierityspalkin muotoilu Chromessa, Edgessä ja Safarissa. Ei ole virallinen standardi. Standardin mukaiset vastineet ovat `scrollbar-width` ja `scrollbar-color`. |
+| `::-webkit-inner-spin-button` ja `-moz-appearance: textfield` | Numerokentän nuolipainikkeiden piilotus eri selaimissa |
+| `-webkit-tap-highlight-color` | Kosketuksen korostusväri mobiiliselaimissa |
+
+Jos etuliitettä tarvitaan, kirjoita **etuliitteellinen versio ensin ja tavallinen versio viimeiseksi**. Näin selain käyttää standardiversiota, kun se tukee sitä:
+
+```css
+.nimi {
+  -webkit-user-select: none;
+  user-select: none;
+}
+```
+
+### Miten tiedän, tarvitaanko etuliitettä?
+
+1. **Katso tukitaulukko.** [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS) sisältää jokaisen ominaisuuden sivun alalaidassa "Browser compatibility" -taulukon, joka kertoo, missä selaimessa ja versiossa ominaisuus toimii ja tarvitaanko etuliitettä. Sama tieto löytyy hakukoneesta nimeltä [Can I use](https://caniuse.com/).
+2. **Testaa omassa selaimessa.** Kokeile sivua vähintään Chromessa, Firefoxissa ja Safarissa (tai Edgessä).
+3. **Käytä työkalua.** Jos projektissa on käytössä rakennustyökalu, [Autoprefixer](https://github.com/postcss/autoprefixer) lisää tarvittavat etuliitteet automaattisesti sen mukaan, mitä selaimia halutaan tukea. Silloin etuliitteitä ei kirjoiteta käsin.
+
+Jos haluat tarkistaa, tukeeko selain ominaisuutta, CSS:ssä voi käyttää `@supports`-sääntöä:
+
+```css
+@supports (display: grid) {
+  .kortit {
+    display: grid;
+  }
+}
+```
+
+### Muista
+
+- Älä kirjoita etuliitteitä oletuksena. Tarkista tuki ensin.
+- Älä kopioi vanhaa CSS-koodia sokeasti. Jos koodissa on paljon `-webkit-`, `-moz-` ja `-ms-` -rivejä, suurin osa niistä on todennäköisesti turhia.
+- Selaimet eroavat toisistaan myös oletusmuotoiluissa (ks. kappale "Selaimen oletusmuotoilut"). Siksi sivu kannattaa testata useammassa selaimessa, vaikka CSS olisi standardin mukaista.
+- Käytä mieluummin standardin mukaista ominaisuutta kuin selainkohtaista, kun molemmat ovat tarjolla.
+
 ## 5. Värit, tekstit ja taustat
  
 ```css
@@ -466,6 +557,7 @@ Saavutettava sivu on käytettävissä kaikille: näkö-, kuulo-, liikunta- ja op
 - Tavallinen teksti: vähintään **4.5 : 1**
 - Iso teksti (n. 24 px tai 19 px lihavoituna): vähintään **3 : 1**
 - Tarkista väriyhdistelmät esim. [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/)
+
 **2. Käytä suhteellisia yksiköitä fonteissa (`rem`)**, jotta käyttäjän omat tekstikokoasetukset toimivat.
  
 **3. Pidä tekstin koko riittävänä ja riviväli väljänä**
