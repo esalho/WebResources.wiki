@@ -877,8 +877,90 @@ textarea:focus-visible {
   }
 }
 ```
- 
-## 14. Pikataulukko
+## 14. Kun CSS-tiedosto kasvaa: jakaminen osiin
+
+Pienessä projektissa yksi `style.css` riittää. Kun tiedosto kasvaa satoihin rivejä, tietyn säännön etsiminen alkaa olla työlästä. Silloin CSS kannattaa jakaa **loogisiin osiin**, jolloin jokaisella tiedostolla on yksi selkeä tehtävä.
+
+### Esimerkki kansiorakenteesta
+
+```
+projekti/
+├── index.html
+└── css/
+    ├── style.css        ← päätiedosto, jonka HTML lataa
+    ├── perus.css        ← muuttujat, reset, body, tekstit
+    ├── asettelu.css     ← säiliö, ruudukko, header, footer
+    ├── komponentit.css  ← napit, kortit, lomakkeet, valikko
+    └── saavutettavuus.css  ← focus-tyylit, prefers-reduced-motion
+```
+
+Jakotapoja on monta. Valitse tapa, joka tuntuu itselle luonnolliselta, ja pysy siinä. Yleinen periaate: **yleiset asiat ensin, tarkemmat ja yksittäiset asiat viimeisenä**. Isommissa ryhmäprojekteissa kannattaa varata aikaa sille, että haluttu rakenne on kaikille tekijöille selvä.
+
+### Tapa 1: `@import` päätiedostossa
+
+`style.css` toimii päätiedostona, joka vain kokoaa muut tiedostot yhteen:
+
+```css
+/* style.css */
+@import url("perus.css");
+@import url("asettelu.css");
+@import url("komponentit.css");
+@import url("saavutettavuus.css");
+```
+
+HTML:ssä linkitetään vain päätiedosto:
+
+```html
+<link rel="stylesheet" href="css/style.css">
+```
+
+Muista:
+- `@import`-rivien täytyy olla tiedoston **kaikkein ensimmäisinä riveinä** (ennen muita CSS-sääntöjä). Muuten ne eivät toimi.
+- Polku on suhteessa tiedostoon, jossa `@import` on, ei HTML-tiedostoon.
+- **Järjestyksellä on väliä.** Jos kaksi sääntöä koskee samaa asiaa, myöhemmin ladattu voittaa (ks. kappale valitsimista). Siksi perusasiat tuodaan ensin ja tarkemmat tyylit viimeisenä.
+
+### Tapa 2: useita `<link>`-elementtejä HTML:ssä
+
+```html
+<link rel="stylesheet" href="css/perus.css">
+<link rel="stylesheet" href="css/asettelu.css">
+<link rel="stylesheet" href="css/komponentit.css">
+<link rel="stylesheet" href="css/saavutettavuus.css">
+```
+
+Tässäkin tiedostojen järjestys määrää, mikä sääntö voittaa. Haittapuolena on, että jokainen HTML-sivu pitää päivittää, jos tiedostoja lisätään tai poistetaan.
+
+### Kumpi on parempi?
+
+| | `@import` | Useita `<link>`-elementtejä |
+|---|---|---|
+| Yksinkertaisuus | HTML:ssä vain yksi rivi, kokonaisuus hallitaan yhdessä paikassa | Jokaiseen HTML-sivuun kopioidaan kaikki rivit |
+| Nopeus | Hitaampi: selain löytää tiedostot vasta ladattuaan päätiedoston, eli lataus tapahtuu ketjussa | Nopeampi: selain voi ladata tiedostot yhtä aikaa |
+| Sopii | Oppimiseen, pieniin ja keskikokoisiin projekteihin | Kun nopeudella on merkitystä |
+
+Opetuskäyttöön ja pieneen projektiin `@import` on riittävän hyvä. Jos sivuston nopeus on tärkeää, käytä `<link>`-elementtejä tai yhdistä tiedostot rakennustyökalulla.
+
+### Tapa 3: rakennustyökalu yhdistää tiedostot
+
+Isommissa projekteissa kehittäjä kirjoittaa CSS:n useassa tiedostossa, ja **rakennustyökalu yhdistää ja pakkaa ne yhdeksi tiedostoksi**, jonka selain lataa. Näin saadaan sekä siisti koodi että nopea lataus. Esimerkkejä:
+
+- [Vite](https://vite.dev/) ja muut modernit rakennustyökalut käsittelevät `@import`-rivit automaattisesti
+- [Sass](https://sass-lang.com/) (`@use`) on CSS:n laajennus, jossa on muuttujia, sisäkkäisiä sääntöjä ja tiedostojen yhdistäminen
+- [PostCSS](https://postcss.org/) ja [Autoprefixer](https://github.com/postcss/autoprefixer) automatisoivat CSS:n käsittelyä
+
+Näitä ei tarvitse osata perusteiden alussa, mutta ne on hyvä tuntea, kun projektit kasvavat.
+
+### Hyvät käytännöt
+
+- **Jaa tehtävän mukaan**, ei sivun mukaan. Esimerkiksi `napit.css` on hyödyllisempi kuin `etusivu.css`, koska nappeja käytetään monella sivulla.
+- **Nimeä tiedostot kuvaavasti**, pienillä kirjaimilla ja ilman ä- ja ö-kirjaimia tai välilyöntejä.
+- **Pidä muuttujat (`:root { --nimi: ...}`) omassa tiedostossaan** tai perustiedostossa, ja tuo ne ensimmäisenä.
+- **Älä jaa liian pieniin osiin.** Kymmenen 15 rivin tiedostoa on hankalampi hallita kuin yksi 150 rivin tiedosto. Jaa vasta, kun tiedoston selaaminen oikeasti vaivaa.
+- **Älä laita `@import`-riviä muiden sääntöjen perään.** Se jää huomiotta ilman virheilmoitusta.
+- **Vältä `@import`-ketjuja**, joissa tiedosto tuo toisen, joka tuo kolmannen. Ketju hidastaa latausta ja on vaikea seurata. Pidä rakenne litteänä: yksi päätiedosto tuo kaikki muut.
+- **Testaa, että kaikki tyylit latautuvat.** Jos jokin tyyli ei näy, tarkista selaimen kehittäjätyökalujen Network-välilehdeltä (F12), löytyvätkö tiedostot (virheilmoitus 404 tarkoittaa väärää polkua).
+
+## 15. Pikataulukko
  
 | Tarkoitus | CSS |
 |---|---|
@@ -900,7 +982,7 @@ textarea:focus-visible {
 | Media query | `@media (min-width: 48rem) { ... }` |
 | Muuttuja | `--nimi: arvo;` ja `var(--nimi)` |
  
-## 15. Lisätietoa
+## 16. Lisätietoa
  
 - [MDN: CSS-oppimateriaali](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics): perusteet vaihe vaiheelta
 - [MDN: CSS-viitteistö](https://developer.mozilla.org/en-US/docs/Web/CSS): kaikki ominaisuudet
