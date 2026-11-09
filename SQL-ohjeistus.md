@@ -50,9 +50,9 @@ Esimerkki taulusta `opiskelija`:
  
 | id | etunimi | sukunimi | sahkoposti |
 |---|---|---|---|
-| 1 | Aino | Virtanen | aino@example.com |
-| 2 | Eero | Korhonen | eero@example.com |
-| 3 | Liisa | Mäkinen | liisa@example.com |
+| 1 | Aino | Virtanen | aino@ example.com |
+| 2 | Eero | Korhonen | eero@ example.com |
+| 3 | Liisa | Mäkinen | liisa@ example.com |
  
 - `id` on perusavain. Se on jokaisella rivillä erilainen eikä muutu.
 - Nimien, vaikka saman nimisten opiskelijoiden, ei tarvitse olla yksilöllisiä: `id` tunnistaa heidät.
