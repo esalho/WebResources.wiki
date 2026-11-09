@@ -60,6 +60,54 @@ Jokainen HTML-sivu alkaa samasta rungosta. Tätä voi käyttää pohjana joka ke
  
 **Muista:** `head` = tiedot selaimelle, `body` = sisältö käyttäjälle.
 
+### Miksi `<!DOCTYPE html>` tarvitaan?
+
+```html
+<!DOCTYPE html>
+```
+
+Rivi on aina HTML-tiedoston **ensimmäinen rivi**. Se ei ole HTML-elementti eikä sillä ole lopetustagia, vaan **ilmoitus selaimelle** siitä, miten sivu pitää tulkita.
+
+#### Taustaa: kaksi tulkintatilaa
+
+Verkkosivuja on tehty jo 1990-luvulta lähtien, ja silloin eri selaimet tulkitsivat HTML:ää ja CSS:ää eri tavoin. Kun standardit selkiytyivät, selaimien kehittäjät eivät voineet vain muuttaa toimintaa, koska miljoonat vanhat sivut olisivat hajonneet. Ratkaisuksi syntyi kaksi tilaa:
+
+| Tila | Milloin käytetään | Miten selain toimii |
+|---|---|---|
+| **Standards mode** (standarditila) | Sivulla on `<!DOCTYPE html>` | Selain noudattaa nykyisiä HTML- ja CSS-standardeja |
+| **Quirks mode** (oikkutila) | Doctype puuttuu tai on virheellinen | Selain jäljittelee vanhojen selainten oikkuja ja virheitä |
+
+Doctype on se merkki, jonka perusteella selain valitsee tilan.
+
+#### Mitä tapahtuu, jos rivi puuttuu?
+
+Selain siirtyy quirks-tilaan ja sivu voi käyttäytyä odottamattomasti, esimerkiksi:
+
+- elementtien mitat ja marginaalit lasketaan eri tavalla
+- taulukoiden sisällä teksti ei välttämättä peri fonttia ja kokoa ympäröivältä sivulta
+- kuvien alle voi ilmestyä tai kadota tyhjää tilaa
+- prosenttimääräiset korkeudet toimivat eri tavalla
+
+Tarkat erot vaihtelevat selaimen mukaan, ja siinä on juuri ongelma: sama koodi näyttää eri selaimissa erilaiselta. CSS-oppaiden esimerkit on tehty standarditilaa varten, joten ne eivät välttämättä toimi odotetusti quirks-tilassa.
+
+#### Miksi nykyään riittää näin lyhyt rivi?
+
+Ennen doctype oli pitkä ja siinä mainittiin HTML:n versio sekä viittaus määrittelytiedostoon, esimerkiksi:
+
+```html
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN"
+  "http://www.w3.org/TR/html4/strict.dtd">
+```
+
+Näitä oli monta eri versiota, ja ne oli lähes mahdoton muistaa ulkoa. HTML5:n myötä rivi lyhennettiin muotoon `<!DOCTYPE html>`, jonka ainoa tehtävä on **kytkeä standarditila päälle**. Se ei enää kerro tarkkaa versiota, koska HTML:ää kehitetään jatkuvasti ("living standard"). Siksi ilmaus "HTML5-tiedosto" on käytännössä sama kuin "moderni HTML-tiedosto".
+
+#### Muista
+
+- Kirjoita `<!DOCTYPE html>` **aina** sivun ensimmäiselle riville. Edellä ei saa olla mitään, ei edes tyhjää riviä tai kommenttia.
+- Isoilla ja pienillä kirjaimilla ei ole väliä (`<!doctype html>` toimii myös), mutta yleinen tapa on kirjoittaa `DOCTYPE` isoilla.
+- Jos sivu näyttää oudolta eikä syy selviä, tarkista ensin, että doctype on paikallaan. Se on yksi yleisimmistä unohtuvista virheistä.
+- [W3C-validaattori](https://validator.w3.org/) huomauttaa puuttuvasta doctypesta.
+
 ## 3. Otsikot ja tekstit
  
 ### Otsikot `h1`–`h6`
