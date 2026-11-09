@@ -198,7 +198,7 @@ a {
 - Älä nollaa kaikkea ilman syytä (`* { margin: 0; padding: 0; }`). Tällöin otsikoista ja kappaleista katoaa hyödyllinen väli, ja se pitää rakentaa itse uudelleen.
 - Oletustyylit on tehty hyvästä syystä. Esimerkiksi linkin alleviivaus ja sininen väri auttavat käyttäjää tunnistamaan linkin, ja HTML näyttää luettavalta myös ilman CSS:ää.
 
-## Selainkohtaiset etuliitteet (vendor prefixes)
+### Selainkohtaiset etuliitteet (vendor prefixes)
 
 CSS-koodissa voi joskus vastaan tulla ominaisuuksia, joiden edessä on outo etuliite:
 
@@ -211,7 +211,7 @@ CSS-koodissa voi joskus vastaan tulla ominaisuuksia, joiden edessä on outo etul
 
 Etuliite kertoo, että ominaisuus on tarkoitettu tietylle selainmoottorille.
 
-### Mistä etuliitteet tulevat?
+#### Mistä etuliitteet tulevat?
 
 Kun selaimen kehittäjät halusivat kokeilla uutta CSS-ominaisuutta ennen kuin sen määrittely oli valmis, ominaisuus lisättiin selaimeen **etuliitteellä**. Näin kokeellinen versio ei mennyt sekaisin lopullisen standardin kanssa, ja sivujen tekijät pääsivät testaamaan ominaisuutta. Kun ominaisuus vakiintui, selaimet alkoivat tukea sitä ilman etuliitettä.
 
@@ -224,7 +224,7 @@ Kun selaimen kehittäjät halusivat kokeilla uutta CSS-ominaisuutta ennen kuin s
 
 Huomaa, että `-webkit-` toimii nykyisin myös Chromessa ja Edgessä, koska niiden moottori polveutuu WebKitistä.
 
-### Mikä on tilanne nykyään?
+#### Mikä on tilanne nykyään?
 
 - Selaimet eivät enää julkaise uusia ominaisuuksia etuliitteillä. Nykyään kokeelliset ominaisuudet piilotetaan asetuksen (feature flag) taakse.
 - Useimmat arkipäivän ominaisuudet (`flex`, `grid`, `transition`, `transform`, `border-radius`, `box-shadow`) toimivat **ilman etuliitteitä**. Niitä ei tarvitse kirjoittaa.
@@ -245,7 +245,7 @@ Huomaa, että `-webkit-` toimii nykyisin myös Chromessa ja Edgessä, koska niid
 }
 ```
 
-### Missä etuliitteitä vielä näkee?
+#### Missä etuliitteitä vielä näkee?
 
 Muutama ominaisuus tarvitsee edelleen etuliitteen tai on kokonaan selainkohtainen:
 
@@ -266,7 +266,7 @@ Jos etuliitettä tarvitaan, kirjoita **etuliitteellinen versio ensin ja tavallin
 }
 ```
 
-### Miten tiedän, tarvitaanko etuliitettä?
+#### Miten tiedän, tarvitaanko etuliitettä?
 
 1. **Katso tukitaulukko.** [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS) sisältää jokaisen ominaisuuden sivun alalaidassa "Browser compatibility" -taulukon, joka kertoo, missä selaimessa ja versiossa ominaisuus toimii ja tarvitaanko etuliitettä. Sama tieto löytyy hakukoneesta nimeltä [Can I use](https://caniuse.com/).
 2. **Testaa omassa selaimessa.** Kokeile sivua vähintään Chromessa, Firefoxissa ja Safarissa (tai Edgessä).
@@ -282,7 +282,7 @@ Jos haluat tarkistaa, tukeeko selain ominaisuutta, CSS:ssä voi käyttää `@sup
 }
 ```
 
-### Muista
+#### Muista
 
 - Älä kirjoita etuliitteitä oletuksena. Tarkista tuki ensin.
 - Älä kopioi vanhaa CSS-koodia sokeasti. Jos koodissa on paljon `-webkit-`, `-moz-` ja `-ms-` -rivejä, suurin osa niistä on todennäköisesti turhia.
