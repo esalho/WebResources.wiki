@@ -1,4 +1,8 @@
-# Valmiit pohjat
+# Web Resources ohjepumaska
+
+Tälle wiki-sivulle on koottu lyhyet aloittelijaystävälliset ohjeistukset, joiden avulla on helppo päästä alkuun oman verkkosivuprojektin kanssa. HTML ja CSS ohjeistuksiin kannattaa tutustua aiheeseen liittyvän kurssin aikana ja jos ohjelmointi kiinnostaa, kannattaa lukea myös JavaScriptin ohjeet.
+
+## Valmiit pohjat
 - [SampleSite 001](https://github.com/esalho/SampleSite-001) - HTML & CSS peruspohja
 - [SampleSite 002](https://github.com/esalho/SampleSite-002) - JavaScript demoja
 - [Samplesite 003](https://github.com/esalho/SampleSite-003) - Esitelmäprojektin pohja
