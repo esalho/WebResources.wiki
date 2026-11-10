@@ -721,7 +721,7 @@ Jos riittää, että yksi lause kirjoitetaan kerran, JavaScriptiä ei tarvita:
 - `ch` on yhden merkin leveys, joten luku `12` pitää vastata lauseen pituutta. Jos vaihdat tekstin, muuta myös numerot (`12ch` ja `steps(12)`).
 - `steps(12)` saa leveyden kasvamaan 12 portaassa sulavan liukumisen sijaan.
 - Tämä toimii vain tasalevyisellä fontilla (`monospace`) ja vain yhdelle rivillä olevalle tekstille.
-- Lisää tähän ja kappaleeseen ylempänä myös `prefers-reduced-motion`-lohko (ks. jatko-ohjeen kappale 9).
+- Lisää tähän ja kappaleeseen ylempänä myös `prefers-reduced-motion`-lohko (ks. kappale 10).
 
 ### Saavutettavuus ja hyvät käytännöt
 
