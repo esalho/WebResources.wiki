@@ -10,9 +10,11 @@ Täältä löydät asioita, joita näkee ammattilaisten tekemillä sivuilla:
 4. Gradientit eli liukuvärit
 5. Hover-efektit ja siirtymät (transition)
 6. Animaatiot (`@keyframes`)
-7. Himmennetty ja läpikuultava ylätunniste
-8. Bonus: sisällön paljastus vierittäessä (vähän JavaScriptiä)
-9. Liike-herkkyyden huomioiminen (`prefers-reduced-motion`)
+7. Kirjoituskone-efekti
+8. Himmennetty ja läpikuultava ylätunniste
+9. Bonus: sisällön paljastus vierittäessä (vähän JavaScriptiä)
+10. Liike-herkkyyden huomioiminen (`prefers-reduced-motion`)
+
 ## Näin käytät tätä sivua
  
 Jokainen esimerkki on tehty **itsenäiseksi lohkoksi**, jonka voi kopioida omaan projektiin sellaisenaan. Jokaisessa lohkossa on:
@@ -574,8 +576,167 @@ Lyhyt muoto: `animation: nimi kesto toiminta viive toistot suunta täyttötila;`
 - **Älä piilota tärkeää sisältöä animaation taakse** niin, että se jää näkymättömäksi, jos animaatio ei toimi.
 - Lisää aina `prefers-reduced-motion` (kappale 9).
 ---
+
+## 7. Kirjoituskone-efekti (typewriter effect)
+
+Efekti kirjoittaa sanan kirjain kerrallaan, odottaa hetken, pyyhkii sen pois ja kirjoittaa seuraavan. Sitä näkee usein portfolioiden ja esittelysivujen otsikoissa ("Hei, olen *ohjelmoija*").
+
+> TODO!! **KUVAKAAPPAUS:** Otsikko, jossa sana on kesken kirjoittamisen ja kursori näkyy.
+
+### HTML
+
+Efektin sana kirjoitetaan `span`-elementtiin. Sanat annetaan `data-sanat`-attribuutissa pilkulla erotettuna. Elementin sisään jää ensimmäinen sana, jotta sivu toimii järkevästi myös ilman JavaScriptiä.
+
+```html
+<h2>Hei, olen <span id="kirjoitus" data-sanat="opiskelija, pelinkehittäjä, taiteilija, ohjelmoija">opiskelija</span></h2>
+```
+
+### CSS
+
+```css
+/* ===== Kirjoituskone-efekti ===== */
+#kirjoitus.kirjoitus-aktiivinen {
+  border-right: 0.08em solid currentColor;   /* kursori */
+  padding-right: 0.1em;
+  animation: kursori 1s steps(1) infinite;
+}
+
+@keyframes kursori {
+  50% {
+    border-color: transparent;               /* kursori vilkkuu */
+  }
+}
+```
+
+Kursori on tehty `border-right`-reunuksella eikä erillisellä "|"-merkillä. Näin ruudunlukija ei lue kursoria tekstinä.
+
+### JavaScript
+
+Tallenna tiedostoon `script.js` ja liitä HTML:ään: `<script src="script.js" defer></script>`
+
+```js
+// ===== Kirjoituskone-efekti =====
+const kohde = document.querySelector("#kirjoitus");
+
+if (kohde) {
+  const sanat = kohde.dataset.sanat.split(",").map((sana) => sana.trim());
+  const vahennettyLiike = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Jos käyttäjä on pyytänyt vähemmän liikettä, sivulle jää pelkkä ensimmäinen sana
+  if (!vahennettyLiike && sanat.length > 1) {
+    const KIRJOITUSNOPEUS = 100;     // millisekuntia / kirjain
+    const POISTONOPEUS = 50;         // millisekuntia / kirjain
+    const TAUKO_VALMIINA = 1500;     // kauanko valmis sana näkyy
+    const TAUKO_ENNEN_UUTTA = 400;   // tauko ennen seuraavan sanan alkua
+
+    let sanaIndeksi = 0;             // monesko sana on vuorossa
+    let merkkeja = 0;                // montako kirjainta näkyy juuri nyt
+    let poistamassa = false;         // kirjoitetaanko vai pyyhitäänkö
+
+    function askel() {
+      const sana = sanat[sanaIndeksi];
+
+      if (!poistamassa) {
+        merkkeja++;
+        kohde.textContent = sana.slice(0, merkkeja);
+
+        if (merkkeja === sana.length) {
+          poistamassa = true;                    // sana on valmis, odotetaan ja aletaan pyyhkiä
+          setTimeout(askel, TAUKO_VALMIINA);
+          return;
+        }
+        setTimeout(askel, KIRJOITUSNOPEUS);
+      } else {
+        merkkeja--;
+        kohde.textContent = sana.slice(0, merkkeja);
+
+        if (merkkeja === 0) {
+          poistamassa = false;                   // sana on pyyhitty, siirrytään seuraavaan
+          sanaIndeksi = (sanaIndeksi + 1) % sanat.length;
+          setTimeout(askel, TAUKO_ENNEN_UUTTA);
+          return;
+        }
+        setTimeout(askel, POISTONOPEUS);
+      }
+    }
+
+    kohde.classList.add("kirjoitus-aktiivinen");
+    kohde.textContent = "";
+    askel();
+  }
+}
+```
+
+### Miten koodi toimii?
+
+| Osa | Selitys |
+|---|---|
+| `data-sanat` ja `dataset.sanat` | HTML:ään kirjoitettu tieto luetaan JavaScriptissä. Sanat voi vaihtaa muokkaamatta JS-koodia. |
+| `split(",")` ja `map(...trim())` | Pilkottaa tekstin taulukoksi ja poistaa ylimääräiset välilyönnit |
+| `sana.slice(0, merkkeja)` | Ottaa sanasta ensimmäiset `merkkeja` kirjainta. Kun luku kasvaa, kirjaimia näkyy enemmän, ja kun se pienenee, ne katoavat. |
+| `poistamassa` | Totuusarvo, joka kertoo, kirjoitetaanko vai pyyhitäänkö. Yksi funktio hoitaa molemmat. |
+| `setTimeout(askel, ms)` | Kutsuu funktiota uudestaan annetun ajan kuluttua. Näin syntyy hidas, askeleittain etenevä liike. |
+| `(sanaIndeksi + 1) % sanat.length` | Siirtyy seuraavaan sanaan ja palaa viimeisen jälkeen ensimmäiseen. Jäännösoperaattori `%` pitää luvun taulukon rajoissa. |
+| `matchMedia("(prefers-reduced-motion: reduce)")` | Tarkistaa, onko käyttäjä pyytänyt vähemmän liikettä (kappale `prefers-reduced-motion`) |
+
+### Muokkaa ja kokeile
+
+- Vaihda sanat `data-sanat`-attribuutissa.
+- Muuta nopeuksia ylhäällä olevista vakioista. Pienempi luku tarkoittaa nopeampaa liikettä.
+- Kokeile pitkää ja lyhyttä sanaa. Miten ajoitus tuntuu?
+- **Haaste:** tee kirjoitusnopeudesta hieman satunnainen, jolloin efekti tuntuu inhimillisemmältä. Vinkki: `KIRJOITUSNOPEUS + Math.random() * 60`.
+- **Haaste:** tee efekti, joka kirjoittaa sanat vain kerran eikä toista niitä loputtomasti.
+- **Haaste:** pyyhi vain sanan loppuosa, jos seuraava sana alkaa samoilla kirjaimilla.
+
+### Yksinkertaisempi versio: pelkkä CSS (yksi lause, ei pyyhkimistä)
+
+Jos riittää, että yksi lause kirjoitetaan kerran, JavaScriptiä ei tarvita:
+
+```html
+<p class="kirjoituskone">Hei maailma!</p>
+```
+
+```css
+.kirjoituskone {
+  font-family: monospace;        /* tasalevyinen fontti, jotta ch-yksikkö täsmää */
+  width: 12ch;                   /* lauseen merkkien määrä: "Hei maailma!" = 12 */
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 0.1em solid currentColor;
+  animation:
+    kirjoita 2s steps(12) 1 both,
+    kursori 1s steps(1) infinite;
+}
+
+@keyframes kirjoita {
+  from { width: 0; }
+  to   { width: 12ch; }
+}
+
+@keyframes kursori {
+  50% { border-color: transparent; }
+}
+```
+
+- `ch` on yhden merkin leveys, joten luku `12` pitää vastata lauseen pituutta. Jos vaihdat tekstin, muuta myös numerot (`12ch` ja `steps(12)`).
+- `steps(12)` saa leveyden kasvamaan 12 portaassa sulavan liukumisen sijaan.
+- Tämä toimii vain tasalevyisellä fontilla (`monospace`) ja vain yhdelle rivillä olevalle tekstille.
+- Lisää tähän ja kappaleeseen ylempänä myös `prefers-reduced-motion`-lohko (ks. jatko-ohjeen kappale 9).
+
+### Saavutettavuus ja hyvät käytännöt
+
+- **Efekti on koriste, ei tiedon kantaja.** Kirjoita tärkeät asiat (kuka olet, mitä sivu käsittelee) myös tavalliseen tekstiin muualle sivulle. Ruudunlukija lukee sen, mikä sattuu olemaan elementissä latautumishetkellä, ja jatkuvasti muuttuva teksti voi olla hankalaa seurata.
+- **Älä käytä efektiä pitkissä teksteissä.** Lukija ei voi lukea omaan tahtiinsa, jos teksti ilmestyy hitaasti.
+- **Pidä vaihtuvat sanat lyhyinä.** Muutaman sekunnin odotus per sana on pitkä aika.
+- **Kunnioita `prefers-reduced-motion`-asetusta.** Esimerkissä efekti jää pois ja ensimmäinen sana näkyy tavallisena tekstinä.
+- **Vältä emojeja ja erikoismerkkejä sanoissa.** `slice` leikkaa tekstin merkki kerrallaan, ja jotkin emojit koostuvat useista osista. Ne voivat näkyä rikkinäisinä kirjoituksen aikana.
+- **Älä aseta efektiä pääotsikkoon tai ainoaan sivun kuvaukseen**, jos haluat sivun löytyvän hakukoneilla tai ymmärrettävän ilman JavaScriptiä.
+
+### Valmis kirjasto (valinnainen)
+
+Samanlaisen efektin tekee valmis kirjasto [Typed.js](https://github.com/mattboldt/typed.js/). Oman koodin kirjoittaminen on silti hyvä harjoitus, ja se on kevyempi kuin ulkopuolisen kirjaston lisääminen sivulle. Jos käytät ulkopuolista kirjastoa, lataa se luotettavasta lähteestä ja tarkista, mitä koodia sivullesi tulee.
  
-## 7. Himmennetty ja läpikuultava ylätunniste
+## 8. Himmennetty ja läpikuultava ylätunniste
  
 Läpikuultava, taustaa sumentava valikko on moderni tehoste. Se perustuu `backdrop-filter`-ominaisuuteen, joka sumentaa sen takana olevaa sisältöä.
  
@@ -598,7 +759,7 @@ Lohko toimii kappaleen 1 `.ylapalkki`-valikon kanssa. Lisää tämä sen jälkee
 - Varmista, että teksti erottuu selvästi myös silloin, kun valikon takana on kirjava sisältö. Pidä taustan peittävyys korkeana (0.8 tai yli).
 ---
  
-## 8. Bonus: sisällön paljastus vierittäessä (vähän JavaScriptiä)
+## 9. Bonus: sisällön paljastus vierittäessä (vähän JavaScriptiä)
  
 Sisältö ilmestyy sulavasti, kun se tulee näkyviin vierittäessä. Tämä vaatii vähän JavaScriptiä (JavaScript-ohje, kappale 9 ja 10).
  
@@ -665,7 +826,7 @@ if ("IntersectionObserver" in window) {
 - Kun elementti on tullut näkyviin, `nakyy`-luokka lisätään ja CSS:n `transition` hoitaa sulavan ilmestymisen.
 ---
  
-## 9. Liikeherkkyys: `prefers-reduced-motion`
+## 10. Liikeherkkyys: `prefers-reduced-motion`
  
 Joillekin käyttäjille liikkuva sisältö aiheuttaa pahoinvointia tai häiritsee keskittymistä. Käyttöjärjestelmän asetuksista voi pyytää vähemmän liikettä, ja CSS voi lukea tämän asetuksen.
  
@@ -699,7 +860,7 @@ Lohko poistaa käytännössä kaikki animaatiot ja siirtymät niiltä käyttäji
 - Selaimen kehittäjätyökaluilla voi myös simuloida asetusta: Chromessa `F12` → `Ctrl + Shift + P` → kirjoita "reduced motion" ja valitse **Emulate CSS prefers-reduced-motion**.
 ---
  
-## 10. Mitä ei kannata tehdä
+## 11. Mitä ei kannata tehdä
  
 | Älä tee näin | Miksi | Tee sen sijaan |
 |---|---|---|
@@ -719,7 +880,7 @@ Lohko poistaa käytännössä kaikki animaatiot ja siirtymät niiltä käyttäji
  
 ---
  
-## 11. Pikataulukko
+## 12. Pikataulukko
  
 | Tarkoitus | CSS |
 |---|---|
@@ -738,7 +899,7 @@ Lohko poistaa käytännössä kaikki animaatiot ja siirtymät niiltä käyttäji
 | Viive animaatiolle | `animation-delay: 0.2s;` |
 | Vähennä liikettä | `@media (prefers-reduced-motion: reduce) { ... }` |
  
-## 12. Lisätietoa
+## 13. Lisätietoa
  
 - [MDN: CSS-gradientit](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_images/Using_CSS_gradients)
 - [MDN: CSS-animaatiot](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_animations/Using_CSS_animations)
