@@ -31,8 +31,10 @@ ensimmainen-sivu/
     └── kuva.jpg      ← omat kuvat
 ```
  
-Tehdään yksi vaihe kerrallaan. **Tallenna (`Ctrl + S`) ja päivitä selain (`F5`) jokaisen vaiheen jälkeen**, jotta näet heti, mitä muutos teki. Jos jokin menee rikki, tiedät, mikä viimeisin muutos sen aiheutti.
- 
+Tehdään yksi vaihe kerrallaan. **Tallenna (`Ctrl + S`) ja päivitä selain (`F5`) jokaisen vaiheen jälkeen**, jotta näet heti, mitä muutos teki. Jos jokin menee rikki, tiedät, mikä viimeisin muutos sen aiheutti. Alla olevassa kuvassa on esimerkki miltä sivu suurin piirtein näyttää jos koodi on onnistuneesti kirjoitettu. Tavoitteena on saada yksinkertainen pohja, jota voi jatkojalostaa toisen tutoriaalin kanssa tai itsenäisesti kokeillen.
+
+![Valmis sivusto.](https://github.com/esalho/WebResources/blob/13530b04bd1adf35468c06a52ca6a5b8bc36f0df/img/web-ex-01.png)
+
 ---
  
 ## Vaihe 1: Kansio ja tiedostot
