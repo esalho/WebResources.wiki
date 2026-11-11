@@ -299,7 +299,7 @@ Jos painikkeen sisällä on tumma tausta ja se on hero-bannerin päällä, `#ffb
  
 Gradientti on tasainen siirtymä värien välillä. Sitä käytetään taustoihin, tummennuksiin ja tehosteisiin. CSS:ssä gradientti tehdään koodilla, joten kuvaa ei tarvita.
  
-> TODO!! **KUVAKAAPPAUS 5:** Eri gradienttityypit rinnakkain.
+![Esimerkit erilaisista gradienteista.](https://github.com/esalho/WebResources/blob/a244ddca7e3f668d2881931f49a6bd4327f1d181/img/web-05.png)
  
 ### a) Lineaarinen gradientti (suoraan viivaa pitkin)
  
