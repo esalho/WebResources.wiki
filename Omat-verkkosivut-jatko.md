@@ -238,7 +238,7 @@ Lisää hero **`header`-elementin jälkeen ja ennen `main`-elementtiä**, ei `ma
  
 Linkki, joka näyttää napilta. Käytetään toimintakehotuksiin ("Lue lisää", "Ota yhteyttä").
  
-> TODO!! **KUVAKAAPPAUS 4:** Painike normaalitilassa ja hover-tilassa vierekkäin.
+![Demonstraatio nappien hover-efekteistä.](https://github.com/esalho/WebResources/blob/22a8d05045e8181dc058d07826526600b3fabc02/img/web-04.gif)
  
 ### HTML
  
