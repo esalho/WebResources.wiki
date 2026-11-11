@@ -30,3 +30,136 @@ Termi "Web 2.0" viittaa suunnilleen 2000-luvun puoliväliin, jolloin verkon sis�
 | Heittovarjot tekstissä | Kaikki teksti kunnolla varjostettuna |
  
 Kaikki tehosteet voi toteuttaa nykyisellä CSS:llä ja vähällä JavaScriptillä. Vanhat tagit (`<marquee>`, `<blink>`) ovat vanhentuneita (*deprecated*), eikä niitä kannata käyttää. Niiden sijaan käytetään CSS:ää.
+
+## Näin käytät tätä sivua
+ 
+Jokainen esimerkki on itsenäinen lohko (HTML, CSS ja tarvittaessa JS), jonka voi kopioida erikseen. Retrotyylit kannattaa pitää **erillään pääprojektista**, jotta oma oikea sivu pysyy siistinä:
+ 
+```
+projekti/
+├── index.html
+├── yhteys.html
+├── retro.html          ← uusi hupisivu
+├── css/
+│   ├── style.css
+│   └── retro.css       ← kaikki retrotyylit tänne
+└── js/
+    └── retro.js        ← retro-JavaScript tänne
+```
+ 
+### Pohja `retro.html`
+ 
+```html
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Retro-nostalgiasivu</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/retro.css">
+  <script src="js/retro.js" defer></script>
+</head>
+<body class="retro-sivu">
+ 
+  <button type="button" id="tauko-nappi" class="nappi-90s">Pysäytä animaatiot</button>
+ 
+  <main>
+    <h1>Retro-nostalgiasivu</h1>
+ 
+    <!-- Tähän kopioidaan esimerkkilohkoja yksi kerrallaan -->
+ 
+  </main>
+ 
+</body>
+</html>
+```
+ 
+### Pohja `retro.css`
+ 
+```css
+/* ===== Retron perustyylit ===== */
+.retro-sivu {
+  background-color: #14001f;
+  color: #ffffff;
+  font-family: "Comic Sans MS", "Comic Sans", cursive;
+}
+ 
+/* Jokainen esimerkki sijoitetaan omaan laatikkoonsa */
+.demo {
+  margin-block: 1.5rem;
+  padding: 1rem;
+  background-color: #14001f;
+  color: #ffffff;
+  border: 2px dashed #ff69b4;
+}
+ 
+.demo h2 {
+  margin-top: 0;
+  font-size: 1rem;
+  color: #ffd1e8;
+}
+```
+ 
+Esimerkkien HTML kääritään laatikkoon `<section class="demo">...</section>`.
+ 
+> TODO!! **KUVAKAAPPAUS 1:** Koko retro-sivu kokonaisuutena.
+ 
+---
+ 
+## 1. Ruudun halki vierivä teksti (marquee)
+ 
+> TODO!! **KUVAKAAPPAUS 2:** Vierivä teksti kesken liikkeen.
+ 
+### HTML
+ 
+```html
+<section class="demo">
+  <div class="marquee">
+    <span class="marquee-teksti">★ Tervetuloa kotisivulleni! ★ Kiitos kun kävit! ★ Jätä terveisiä! ★</span>
+  </div>
+</section>
+```
+ 
+### CSS
+ 
+```css
+/* ===== Marquee ===== */
+.marquee {
+  overflow: hidden;
+  white-space: nowrap;
+}
+ 
+.marquee-teksti {
+  display: inline-block;
+  padding-left: 100%;                  /* teksti alkaa ruudun oikeasta reunasta */
+  animation: marquee 12s linear infinite;
+}
+ 
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-100%); }  /* siirtyy oman leveytensä verran vasemmalle */
+}
+ 
+/* Pysähtyy, kun hiiri tai näppäimistötarkennus on päällä */
+.marquee:hover .marquee-teksti,
+.marquee:focus-within .marquee-teksti {
+  animation-play-state: paused;
+}
+```
+ 
+### Miten tämä toimii?
+ 
+- Teksti on `inline-block`-elementti, joka on aluksi työnnetty `padding-left: 100%` -arvolla ulos ruudun oikeasta reunasta.
+- Animaatio siirtää elementtiä `-100%` vasemmalle eli sen oman leveyden verran. Leveyteen kuuluu tyhjä tila (padding) ja teksti, joten teksti kulkee koko ruudun läpi ja katoaa vasemmalle.
+- `linear` pitää nopeuden tasaisena ja `infinite` toistaa loputtomiin.
+- **Kokeile:** pienennä aikaa `12s` → `5s` ja katso mitä tapahtuu.
+### Vanha tapa (älä käytä)
+ 
+```html
+<marquee>Tämä teksti vierii</marquee>
+```
+ 
+Tagi toimii yhä monissa selaimissa, mutta se on poistettu standardista, eikä sen toimintaan voi luottaa.
+ 
+---
