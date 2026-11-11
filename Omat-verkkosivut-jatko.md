@@ -583,7 +583,7 @@ Lyhyt muoto: `animation: nimi kesto toiminta viive toistot suunta täyttötila;`
 
 Efekti kirjoittaa sanan kirjain kerrallaan, odottaa hetken, pyyhkii sen pois ja kirjoittaa seuraavan. Sitä näkee usein portfolioiden ja esittelysivujen otsikoissa ("Hei, olen *ohjelmoija*").
 
-> TODO!! **KUVAKAAPPAUS:** Otsikko, jossa sana on kesken kirjoittamisen ja kursori näkyy.
+![Kirjoituskone-efektin demo.](https://github.com/esalho/WebResources/blob/33ef1f8ccbfca3f525d3ea1b4e2f321bae424b76/img/web-07-2.gif)
 
 ### HTML
 
