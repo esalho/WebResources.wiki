@@ -236,7 +236,7 @@ Lisää hero **`header`-elementin jälkeen ja ennen `main`-elementtiä**, ei `ma
  
 ## 3. Painikkeet
  
-Linkki, joka näyttää napilta. Käytetään toimintakehotuksiin ("Lue lisää", "Ota yhteyttä").
+Linkki, joka näyttää napilta. Käytetään toimintakehotuksiin ("Lue lisää", "Ota yhteyttä"). Olen muokannut esimerkkiin hieman nappien ulkonäköä joten sinun sivusi voi näyttää erilaiselta.
  
 ![Demonstraatio nappien hover-efekteistä.](https://github.com/esalho/WebResources/blob/22a8d05045e8181dc058d07826526600b3fabc02/img/web-04.gif)
  
