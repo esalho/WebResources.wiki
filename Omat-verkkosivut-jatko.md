@@ -241,7 +241,9 @@ Linkki, joka näyttää napilta. Käytetään toimintakehotuksiin ("Lue lisää"
 ![Demonstraatio nappien hover-efekteistä.](https://github.com/esalho/WebResources/blob/22a8d05045e8181dc058d07826526600b3fabc02/img/web-04.gif)
  
 ### HTML
- 
+
+Jos haluat käyttää nappia, joka vie saman sivun `#tietoa`-osioon, sinun täytyy lisätä esimerkiksi `H2` otsikkoon `id="tietoa"`, jotta linkki toimii. Jos haluat, että linkki vie eri sivulle, muokkaa `href="#tietoa"` vastaamaan tiedostonimeä, esimerkiksi `href="tietoa.html"`.
+
 ```html
 <a class="nappi" href="yhteys.html">Ota yhteyttä</a>
 <a class="nappi nappi-ulkoreuna" href="#tietoa">Lue lisää</a>
