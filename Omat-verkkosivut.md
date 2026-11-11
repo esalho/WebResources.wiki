@@ -488,6 +488,9 @@ Se on aivan normaalia. Muutama asia, jonka kannattaa muistaa:
 - **Sinun ei tarvitse ymmärtää kaikkea kerralla.** Riittää, että tiedät, mistä asioita löytyy, ja että ymmärrät kokonaisuuden: HTML kertoo rakenteen ja CSS ulkoasun.
 - **Kysyminen on osa työtä.** Kun pyydät apua, kerro mitä yritit, mitä odotit tapahtuvan ja mitä oikeasti tapahtui.
 - **Aloittelijana koodaus ja ohjelmointi vaativat aikaa ja työtä.** Tietokoneen logiikka voi ihmiselle tuntua välillä hämmentävältä, mutta kun koodi- tai ohjelmointikielen logiikan tajuaa, muuttuu koodin kirjoittaminen helpommaksi ja sen jälkeen uuden kielen opettelu on helpompaa. 
+- **Visual Studio Code** tarjoaa myös lyhyitä selityksiä eri HTML-elementeistä ja oheessa on myös linkki Mozillan dokumentaatioon, joten yksittäisiä elementtejä ei tarvitse Googlettaa erikseen.
+
+![Visual Studio Coden tooltip.](https://github.com/esalho/WebResources/blob/1cf68cda2704fc66f6a8a7f6bbef8744a47c4d77/img/web-ex-02.png)
 
 ### Jos HTML ja CSS tuntuvat liian yksinkertaisilta
 
