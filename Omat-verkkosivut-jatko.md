@@ -474,9 +474,9 @@ Voit yhdistää niitä: `transform: translateY(-4px) scale(1.02);`
  
 ## 6. Animaatiot (`@keyframes`)
  
-Transition tarvitsee aina laukaisijan (esimerkiksi hover), mutta **animaatio** voi käynnistyä itsestään ja toistua. Animaatiossa määritellään ensin avainkuvat (`@keyframes`) ja liitetään ne elementtiin `animation`-ominaisuudella.
+Transition tarvitsee aina laukaisijan (esimerkiksi hover), mutta **animaatio** voi käynnistyä itsestään ja toistua. Animaatiossa määritellään ensin avainkuvat (`@keyframes`) ja liitetään ne elementtiin `animation`-ominaisuudella. Esimerkkikuvassa sivu ladataan uudelleen, jotta hero-kuvan animaatiot näkyvät. Samassa esimerkissä on myös napin pulssi-animaatio.
  
-> TODO!! **KUVAKAAPPAUS 7:** Hero-bannerin sisältö sisääntulossa.
+![Animaatioiden demo.](https://github.com/esalho/WebResources/blob/76e13ec346c3a98c32bc9add1745704722d3aa17/img/web-09.gif)
  
 ### a) Sisääntulo: ilmestyminen ja nousu
  
