@@ -1,5 +1,7 @@
 # Omat verkkosivut, jatko: näyttävämpi sivu CSS:llä
- 
+
+**Tämä sivu on vielä vähän kesken.**
+
 Tämä sivu on jatkoa "Ensimmäinen verkkosivu" -projektille. Se on **täysin vapaaehtoinen** ja tarkoitettu niille, joita aihe kiinnostaa tai jotka osaavat jo perusteet. Kurssin suorittaminen ei vaadi tämän sivun tekniikoita.
  
 Täältä löydät asioita, joita näkee ammattilaisten tekemillä sivuilla:
