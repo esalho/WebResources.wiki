@@ -388,9 +388,9 @@ Tätä käytettiin hero-bannerissa. Gradientilla saa myös liukuvan tummennuksen
  
 ## 5. Hover-efektit ja siirtymät (transition)
  
-**Transition** saa muutoksen tapahtumaan sulavasti hetken kuluessa eikä välittömästi. Se sopii hover- ja focus-tiloihin.
+**Transition** saa muutoksen tapahtumaan sulavasti hetken kuluessa eikä välittömästi. Se sopii hover- ja focus-tiloihin. Esimerkkikuvassa korttien heittovarjo näyttää erilaiselta GIF pakkauksen takia. Alareunassa oleva gradientti on myös pakkautunut ja näyttää sahalaitaiselta.
  
-> TODO!! **KUVAKAAPPAUS 6:** Kortti normaalitilassa ja nostettuna hoverilla.
+![Kortti-elementin hover efektin demonstraatio.](https://github.com/esalho/WebResources/blob/e00a97818ce3394cb70debcf65c8ace7d06cb8ba/img/web-06.gif)
  
 ### Kortin nosto
  
