@@ -742,9 +742,9 @@ Samanlaisen efektin tekee valmis kirjasto [Typed.js](https://github.com/mattbold
  
 ## 8. Himmennetty ja läpikuultava ylätunniste
  
-Läpikuultava, taustaa sumentava valikko on moderni tehoste. Se perustuu `backdrop-filter`-ominaisuuteen, joka sumentaa sen takana olevaa sisältöä.
+Läpikuultava, taustaa sumentava valikko on moderni tehoste. Se perustuu `backdrop-filter`-ominaisuuteen, joka sumentaa sen takana olevaa sisältöä. Esimerkkikuva on taas pakattu GIF, jonka takia sumennus näyttää hieman oudolta. Selaimessa sumennus toimii ihan normaalisti.
  
-> TODO!! **KUVAKAAPPAUS 8:** Valikko läpikuultavana, ja sen alta näkyy sumentunutta sisältöä.
+![Sumennuksen demonstraatio.](https://github.com/esalho/WebResources/blob/a60949c4454aae7aa741be29087371963a5cb176/img/web-08.gif)
  
 Lohko toimii kappaleen 1 `.ylapalkki`-valikon kanssa. Lisää tämä sen jälkeen:
  
