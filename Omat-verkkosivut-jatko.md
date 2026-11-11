@@ -738,7 +738,7 @@ Jos riittää, että yksi lause kirjoitetaan kerran, JavaScriptiä ei tarvita:
 
 ### Valmis kirjasto (valinnainen)
 
-Samanlaisen efektin tekee valmis kirjasto [Typed.js](https://github.com/mattboldt/typed.js/). Oman koodin kirjoittaminen on silti hyvä harjoitus, ja se on kevyempi kuin ulkopuolisen kirjaston lisääminen sivulle. Jos käytät ulkopuolista kirjastoa, lataa se luotettavasta lähteestä ja tarkista, mitä koodia sivullesi tulee.
+Samanlaisen efektin tekee valmis kirjasto [Typed.js](https://github.com/mattboldt/typed.js/). Oman koodin kirjoittaminen on silti hyvä harjoitus, ja se on kevyempi kuin ulkopuolisen kirjaston lisääminen sivulle. Jos käytät ulkopuolista kirjastoa, lataa se luotettavasta lähteestä ja tarkista, mitä koodia sivullesi tulee. Ulkoisten kirjastojen käyttöön suositellaan kuitenkin edistyksellisempiä työkaluja kuten NPM pakettihallintaa ym. jotka ovat laajempien full stack -kurssien sisältöä.
  
 ## 8. Himmennetty ja läpikuultava ylätunniste
  
