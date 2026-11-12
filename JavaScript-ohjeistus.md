@@ -1,5 +1,7 @@
 # JavaScriptin perusteet
- 
+
+**Tämä sivu on vielä hieman kesken!**
+
 Tämä sivu on lyhyt johdanto JavaScriptiin (JS) niille, joita ohjelmointi kiinnostaa. Esimerkit on valittu niin, että ne toimivat suoraan HTML- ja CSS-pohjan kanssa. Tarkemmat tiedot löytyvät dokumentaatiosta: [MDN Web Docs: JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript).
  
 ## 1. Mikä JavaScript on?
