@@ -8,7 +8,7 @@ Saavutettava sivusto on sellainen, jota **mahdollisimman moni pystyy käyttämä
 - ikääntynyt, jolle pieni teksti on vaikea
 - kuka tahansa, jolla on puhelin kirkkaassa auringossa tai käsi kipsissä
 
-Kaikkea ei tarvitse osata kerralla – jo nämä kymmenen asiaa tekevät sivustosta selvästi paremman.
+Kaikkea ei tarvitse osata kerralla – jo nämä kymmenen asiaa tekevät sivustosta selvästi paremman. Tee parhaasi sivuston saavutettavuuden suhteen, sillä se on parempi kuin et olisi tehnyt mitään sen eteen.
 
 > 💡 **Miksi tällä on väliä työelämässä?** Suomessa digipalvelulaki koskee julkista sektoria, ja kesäkuusta 2025 alkaen saavutettavuusvaatimukset koskevat myös **verkkokauppoja** (pienimmät mikroyritykset on rajattu ulkopuolelle). Jos teet asiakkaalle WooCommerce-kaupan, saavutettavuus kuuluu työhön.
 
@@ -18,7 +18,7 @@ Kaikkea ei tarvitse osata kerralla – jo nämä kymmenen asiaa tekevät sivusto
 
 ### 1. Kuville vaihtoehtoinen teksti (alt)
 
-Ruudunlukija lukee kuvan alt-tekstin ääneen. Kerro lyhyesti, **mitä kuvassa on tai mitä se tarkoittaa**.
+Ruudunlukija lukee kuvan alt-tekstin ääneen. Kerro lyhyesti, **mitä kuvassa on tai mitä se tarkoittaa**. Tekstien kirjoittamiseen on erilaisia tyylejä ja tapoja joten kannattaakin katsoa mallia esimerkiksi Yleltä ja muilta isoilta julkisilta toimijoilta. Vältä emojeja ja symboleja jos ne eivät ole tarpeellisia.
 
 - ✅ `alt="Punainen villapaita, edestä kuvattuna"`
 - ❌ `alt="IMG_2034.jpg"` tai `alt="kuva"`
