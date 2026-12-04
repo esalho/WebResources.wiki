@@ -130,7 +130,7 @@ Saavutettavuusohjeissa vastaan tulee paljon asioita, joita ei tässä vaiheessa 
 
 ---
 
-## Lisätietoa (kun haluat syventää)
+## Lisätietoa
 
 - [Saavutettavuusvaatimukset.fi](https://www.saavutettavuusvaatimukset.fi/) – virallinen suomenkielinen tieto laista ja vaatimuksista
 - [MDN: Accessibility](https://developer.mozilla.org/en-US/docs/Web/Accessibility) – tekninen tausta
