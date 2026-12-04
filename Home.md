@@ -10,6 +10,7 @@ Tälle wiki-sivulle on koottu lyhyet aloittelijaystävälliset ohjeistukset, joi
 - [Omat verkkosivut jatko](https://github.com/esalho/WebResources/wiki/Omat-verkkosivut-jatko): Edistyksellisempiä tekniikoita. Käyttää aikaisemman tutoriaalin koodipohjaa
 - [Omat verkkosivut retro](https://github.com/esalho/WebResources/wiki/Omat-verkkosivut-retro): Huvin vuoksi Web 2.0 nostalgiaa
 - [JavaScript ohjeistus](https://github.com/esalho/WebResources/wiki/JavaScript-ohjeistus): Ohjelmoinnista kiinnostuneille enemmän JavaScript demoja
+- [Saavutettavuus](https://github.com/esalho/WebResources/wiki/Saavutettavuus): Näyttötyötä ajatellen lyhyt ohjeistus
 
 ## Valmiit pohjat
 - [SampleSite 001](https://github.com/esalho/SampleSite-001) - HTML & CSS peruspohja
