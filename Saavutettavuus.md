@@ -30,7 +30,7 @@ Ruudunlukija lukee kuvan alt-tekstin ääneen. Kerro lyhyesti, **mitä kuvassa o
 
 ### 2. Otsikot oikeassa järjestyksessä
 
-Otsikot ovat sivun sisällysluettelo. Ruudunlukijan käyttäjä hyppii niiden välillä.
+Otsikot ovat sivun sisällysluettelo. Ruudunlukijan käyttäjä hyppii niiden välillä. Kirjoita siis mahdollisimman kuvaavia otsikoita, jotta ruudunlukijaa käyttävä voi nopeasti päättää, onko otsikon alla oleva tieto relevanttia. Myös tavallinen lukija hyötyy siitä silmäillessään sivua.
 
 - Yksi `H1` per sivu (sivun pääotsikko).
 - Älä hyppää tasoja yli: `H2` → `H3` on ok, `H2` → `H5` ei.
