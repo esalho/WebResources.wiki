@@ -50,7 +50,7 @@ Vaalean harmaa teksti valkoisella taustalla näyttää tyylikkäältä, mutta mo
 
 ### 4. Älä kerro asioita pelkällä värillä
 
-Esim. "pakolliset kentät on merkitty punaisella" ei toimi värisokealle. Lisää aina myös teksti tai merkki: **Nimi \*** tai *"(pakollinen)"*.
+Esim. "pakolliset kentät on merkitty punaisella" ei toimi värisokealle. Lisää aina myös teksti tai merkki: **Nimi \*** tai *"(pakollinen)"*. Myös linkit pitää muotoilla siten, että ne erottuvat muusta tekstistä.
 
 ### 5. Kuvaavat linkkitekstit
 
